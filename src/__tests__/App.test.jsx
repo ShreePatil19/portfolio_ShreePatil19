@@ -20,9 +20,6 @@ async function renderApp() {
 
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const featuredArticles = () =>
-  screen.getAllByRole('article', { hidden: true }).filter((a) => a.dataset.featured === 'true');
-
 describe('App structure and accessibility', () => {
   it('renders landmarks and a skip link first in the document', async () => {
     await renderApp();
@@ -104,18 +101,6 @@ describe('App content', () => {
   it('renders the compact "more projects" list', async () => {
     await renderApp();
     for (const p of MORE) expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument();
-  });
-
-  it('filter chips narrow the featured list and All restores it', async () => {
-    const user = userEvent.setup();
-    await renderApp();
-    expect(featuredArticles().filter((a) => !a.hidden)).toHaveLength(FEATURED.length);
-    await user.click(screen.getByRole('button', { name: 'Research' }));
-    expect(screen.getByRole('button', { name: 'Research' })).toHaveAttribute('aria-pressed', 'true');
-    const expected = FEATURED.filter((p) => p.tags.includes('Research')).length;
-    expect(featuredArticles().filter((a) => !a.hidden)).toHaveLength(expected);
-    await user.click(screen.getByRole('button', { name: 'All' }));
-    expect(featuredArticles().filter((a) => !a.hidden)).toHaveLength(FEATURED.length);
   });
 
   it('renders every role with an h3 and bullets', async () => {

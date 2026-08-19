@@ -10,7 +10,6 @@ const ACCENT = {
   green: { color: 'var(--accent2)', border: 'rgba(63,185,80,0.3)', hex: '#3fb950' },
   purple: { color: 'var(--accent3)', border: 'rgba(210,168,255,0.3)', hex: '#d2a8ff' },
   orange: { color: 'var(--accent4)', border: 'rgba(255,166,87,0.3)', hex: '#ffa657' },
-  red: { color: 'var(--accent5)', border: 'rgba(255,123,114,0.3)', hex: '#ff7b72' },
 };
 
 export const FEATURED = [
@@ -59,8 +58,7 @@ export const FEATURED = [
     desc: 'Four working AI agents for a trade operations desk: PDF invoice extraction, inbox triage, compliance pre-check and trade Q&A with retrieval over an in-repo knowledge base and inline citations. Reasoning streams token by token and tool calls render as cards as they happen.',
     stats: [
       { value: '4', label: 'Agents, all live' },
-      { value: '327', label: 'Automated tests' },
-      { value: 'Cited', label: 'RAG answers with sources' },
+      { value: '327', label: 'Automated tests, 28 files' },
     ],
     flow: [
       [{ n: 'Supplier PDF · inbox · question' }, { n: 'Agent router' }, { n: 'Gemini 2.5 Flash', l: 'AI SDK v6, streamed' }, { n: 'Tool cards' }],
@@ -87,7 +85,7 @@ export const FEATURED = [
     period: 'Feb 2025 to Nov 2025',
     type: 'ML · LLM · RAG',
     tags: ['AI/ML', 'Backend'],
-    accent: ACCENT.red,
+    accent: ACCENT.blue,
     desc: 'Air-gapped LLM assistant for regulatory-compliant industrial document Q&A, built at SELEC Controls. A modular agent (retrieval, inference, memory, fallback) serves quantized models with vLLM behind a Flask API, with zero external network calls.',
     stats: [
       { value: '120 to 45 ms', label: 'Median retrieval latency' },
@@ -116,13 +114,12 @@ export const FEATURED = [
     period: '2026',
     type: 'Backend · Agents',
     tags: ['Backend', 'AI/ML'],
-    accent: ACCENT.blue,
+    accent: ACCENT.orange,
     desc: 'A job-application API with a Python LangGraph agent microservice that turns an application record into structured intelligence: gap analysis, talking points and an inspectable per-run execution trace. The agent service runs live on Render; the whole stack costs nothing (Groq, Neon Postgres, Upstash Redis).',
     image: { src: shot('devtrack-agents.jpg'), alt: 'DevTrack Agents Swagger UI listing POST /agents/analyze, GET /agents/runs/{run_id} and GET /health', width: 1280, height: 720, caption: 'The agent microservice, live on Render with OpenAPI docs' },
     stats: [
-      { value: '4', label: 'Node StateGraph' },
-      { value: 'Live', label: 'Agent service on Render' },
-      { value: '$0', label: 'Free-tier stack' },
+      { value: '4', label: 'Graph nodes per run' },
+      { value: '$0', label: 'Monthly hosting cost' },
     ],
     flow: [
       [{ n: 'Client' }, { n: 'Express API', l: 'Joi validation' }, { n: 'Neon Postgres' }],
@@ -149,7 +146,7 @@ export const FEATURED = [
     period: 'Aug 2024 to Nov 2025',
     type: 'ML · Computer Vision · Edge',
     tags: ['AI/ML', 'Data'],
-    accent: ACCENT.orange,
+    accent: ACCENT.green,
     private: true,
     privateLabel: 'Proprietary, SELEC Controls',
     desc: 'End-to-end computer-vision system for automated defect detection on power boards in the production QA jig at SELEC Controls: industrial camera and LED rig on a Raspberry Pi 5, preprocessing, YOLO inference exported to ONNX, defect identification and a production pass / quarantine decision, with CI-driven retraining.',
@@ -178,14 +175,13 @@ export const FEATURED = [
     period: '2026',
     type: 'ML · Full stack',
     tags: ['AI/ML', 'Data'],
-    accent: ACCENT.orange,
+    accent: ACCENT.purple,
     private: true,
     image: { src: shot('hearth.jpg'), alt: 'Hearth landing page: Funding, curated for women founders, with 135 active opportunities and a request-access button', width: 1280, height: 720, caption: 'Hearth, invite-only for the Fishburners community: 135 active opportunities, refreshed daily' },
     desc: 'Phase 4 of Fishburners’ grants and accelerator discovery platform for women founders. A hybrid recommender ranks opportunities against each founder’s stage, sector, geography and capital need, and an LLM layer explains why each one ranks where it does, surfaces deadline conflicts and drafts founder-facing nudges.',
     stats: [
       { value: '9', label: 'Funding sources scraped' },
-      { value: 'Hybrid', label: 'Content + collaborative' },
-      { value: 'RLS', label: 'Supabase Postgres + Auth' },
+      { value: '135', label: 'Active opportunities (Aug 2026)' },
     ],
     flow: [
       [{ n: 'Python scrapers', l: 'Amber Grant, Cartier, Coralus, Techstars and more' }, { n: 'De-dup + deadline normalisation' }, { n: 'Supabase', l: 'Postgres, Auth, RLS' }],

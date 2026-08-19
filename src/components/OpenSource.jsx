@@ -4,7 +4,7 @@ import { useGithubRepos } from '../hooks/useGithubRepos';
 import { languageColor, relativeTime, SNAPSHOT_DATE } from '../lib/github';
 import { PROFILE } from '../data/profile';
 
-const MAX_REPOS = 12;
+const MAX_REPOS = 9;
 
 const STATUS = {
   loading: 'Loading repositories from GitHub',
@@ -16,7 +16,13 @@ const STATUS = {
 function RepoCard({ repo }) {
   return (
     <li className="repo-card">
-      <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="repo-link">
+      <a
+        href={repo.html_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="repo-link"
+        aria-label={`${repo.name}. ${repo.description || 'No description yet'}. ${repo.language ? `${repo.language}, ` : ''}updated ${relativeTime(repo.pushed_at)}`}
+      >
         <span className="repo-name">{repo.name}</span>
         <span className="repo-desc">{repo.description || 'No description yet.'}</span>
         <span className="repo-meta">

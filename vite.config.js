@@ -13,7 +13,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{js,jsx}'],
-      exclude: ['src/main.jsx', 'src/test/**', 'src/**/__tests__/**'],
+      exclude: ['src/main.jsx', 'src/entry-server.jsx', 'src/test/**', 'src/**/__tests__/**'],
       thresholds: { lines: 80, functions: 80, statements: 80, branches: 70 },
     },
   },

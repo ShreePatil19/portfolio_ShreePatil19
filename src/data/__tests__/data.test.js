@@ -72,7 +72,9 @@ describe('projects', () => {
       expect(p.highlights.length).toBeGreaterThanOrEqual(3);
       expect(p.stack.length).toBeGreaterThan(0);
       expect(p.flow.length).toBeGreaterThan(0);
-      expect(p.stats.length).toBe(3);
+      expect(p.stats.length).toBeGreaterThanOrEqual(1);
+      expect(p.stats.length).toBeLessThanOrEqual(3);
+      for (const st of p.stats) expect(/\d/.test(st.value)).toBe(true);
       expect(p.tags.length).toBeGreaterThan(0);
       expect(p.tags.every((t) => TAGS.includes(t))).toBe(true);
       expect(p.links.length > 0 || p.private === true).toBe(true);

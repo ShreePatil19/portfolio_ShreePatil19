@@ -1,7 +1,7 @@
 import { useReveal } from '../hooks/useReveal';
 import FlowDiagram from './FlowDiagram';
 
-function CardLinks({ links, isPrivate, privateLabel }) {
+function CardLinks({ links, isPrivate, privateLabel, title }) {
   return (
     <div className="card-links">
       {links.map((l) => (
@@ -11,6 +11,7 @@ function CardLinks({ links, isPrivate, privateLabel }) {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`${l.label}: ${title}`}
         >
           {l.label}
           <span className="card-link-arrow" aria-hidden="true">↗</span>
@@ -48,14 +49,16 @@ export default function ProjectCard({ project, visible = true }) {
 
       {project.image && (
         <figure className={`card-media${project.image.light ? ' light' : ''}`}>
-          <img
-            src={project.image.src}
-            alt={project.image.alt}
-            width={project.image.width}
-            height={project.image.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <a href={project.image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size image: ${project.image.caption || project.title}`}>
+            <img
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
           {project.image.caption && <figcaption>{project.image.caption}</figcaption>}
         </figure>
       )}
@@ -83,7 +86,7 @@ export default function ProjectCard({ project, visible = true }) {
         ))}
       </ul>
 
-      <CardLinks links={project.links} isPrivate={project.private} privateLabel={project.privateLabel} />
+      <CardLinks links={project.links} isPrivate={project.private} privateLabel={project.privateLabel} title={project.title} />
     </article>
   );
 }
