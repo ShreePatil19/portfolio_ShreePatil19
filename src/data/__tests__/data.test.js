@@ -83,9 +83,23 @@ describe('projects', () => {
     }
   });
 
-  it('leads with the strongest, most recent work', () => {
-    expect(FEATURED[0].title).toMatch(/TradeOps/);
+  it('leads with the research and the live work', () => {
+    expect(FEATURED[0].title).toMatch(/Fraud Detection/);
+    expect(FEATURED[1].title).toMatch(/TradeOps/);
     expect(FEATURED.slice(0, 3).map((p) => p.period).join(' ')).toMatch(/2026/);
+  });
+
+  it('never links to third-party deployments as its own', () => {
+    walkStrings({ FEATURED, MORE }, (s) => expect(/dev-track\.vercel\.app/i.test(s)).toBe(false));
+  });
+
+  it('images carry alt text and dimensions', () => {
+    for (const p of FEATURED.filter((x) => x.image)) {
+      expect(p.image.alt.length).toBeGreaterThan(20);
+      expect(p.image.width).toBeGreaterThan(0);
+      expect(p.image.height).toBeGreaterThan(0);
+      expect(p.image.src).toMatch(/\/shots\/.+\.(jpg|png)$/);
+    }
   });
 
   it('more projects are compact and valid', () => {

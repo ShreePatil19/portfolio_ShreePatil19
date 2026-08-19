@@ -16,6 +16,7 @@ export default function Hero() {
         ))}
       </ul>
 
+      <div className="hero-body">
       <p className="hero-bio">
         {PROFILE.bio.map((frag, i) => (frag.strong ? <span key={i}>{frag.text}</span> : frag.text))}
       </p>
@@ -28,6 +29,7 @@ export default function Hero() {
           </li>
         ))}
       </ul>
+      </div>
 
       <div className="hero-cta">
         <a href="#projects" className="btn btn-primary">View Projects</a>

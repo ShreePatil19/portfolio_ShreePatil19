@@ -40,6 +40,13 @@ else
   echo "Could not enforce HTTPS yet; re-run this script in a few minutes (certificate still provisioning)."
 fi
 
+echo "== 3b. Pointing canonical, Open Graph, sitemap and robots at the new domain"
+OLD_PAGES="https://shreepatil19.github.io/portfolio_ShreePatil19/"
+sed -i "s#$OLD_PAGES#https://$DOMAIN/#g" index.html public/sitemap.xml public/robots.txt
+gh repo edit "$REPO" --homepage "https://$DOMAIN" --description "Personal portfolio: React 19 + Vite, tested with Vitest, deployed to GitHub Pages at $DOMAIN" >/dev/null || true
+git add index.html public/sitemap.xml public/robots.txt
+git commit -m "chore: canonical and social URLs now point at $DOMAIN" || true
+
 echo "== 4. Redirecting the old Netlify URL"
 if ! grep -q "$DOMAIN" netlify.toml; then
   cat > netlify.toml <<EOF

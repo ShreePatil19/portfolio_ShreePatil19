@@ -147,6 +147,12 @@ nav {
 .nav-links a:not(.btn):hover,
 .nav-links a.active { color: var(--accent); }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .nav-resume { margin-left: 8px; }
 
 /* ── HAMBURGER (mobile) ── */
@@ -290,7 +296,7 @@ section { padding: 96px 0 48px; }
 
 .hero-name .line2 {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(88,166,255,0.5);
+  -webkit-text-stroke: 1.5px rgba(88,166,255,0.75);
 }
 
 .hero-tags {
@@ -316,12 +322,25 @@ section { padding: 96px 0 48px; }
 .tag.sd { color: var(--accent); border-color: rgba(88,166,255,0.3); background: rgba(88,166,255,0.05); }
 .tag.data { color: var(--accent2); border-color: rgba(63,185,80,0.3); background: rgba(63,185,80,0.05); }
 
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 40px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 1024px) {
+  .hero-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .hero-body .now-strip { margin-top: 4px; }
+}
+
 .hero-bio {
   max-width: 620px;
   color: var(--text2);
   font-size: 14px;
   line-height: 1.8;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   opacity: 0;
   animation: fadeUp 0.6s ease 0.65s forwards;
 }
@@ -331,7 +350,7 @@ section { padding: 96px 0 48px; }
 .now-strip {
   display: grid;
   gap: 8px;
-  margin-bottom: 36px;
+  margin-bottom: 0;
   padding: 16px 20px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -623,6 +642,41 @@ section { padding: 96px 0 48px; }
 }
 
 .card-link-arrow { font-size: 12px; }
+
+/* ── CARD MEDIA ── */
+.card-media {
+  margin: 0 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.card-media.light {
+  background: #ffffff;
+  padding: 14px 16px 10px;
+}
+
+.card-media.light img { object-fit: contain; }
+
+.card-media figcaption {
+  padding: 8px 14px;
+  font-size: 11px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.card-media.light figcaption { margin: 10px -16px -10px; }
 
 /* ── STATS ROW ── */
 .stats-row {
@@ -916,6 +970,7 @@ section { padding: 96px 0 48px; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  align-items: start;
 }
 
 .skill-group {
@@ -1093,10 +1148,10 @@ section { padding: 96px 0 48px; }
 /* ── CONTACT ── */
 #contact {
   text-align: center;
-  padding: 80px 0 96px;
+  padding: 72px 0 80px;
 }
 
-.contact-num { margin-bottom: 16px; }
+.contact-num { margin-bottom: 20px; }
 
 .contact-title {
   font-family: var(--display);
@@ -1104,14 +1159,14 @@ section { padding: 96px 0 48px; }
   font-weight: 800;
   letter-spacing: -2px;
   line-height: 1.2;
-  padding-bottom: 16px;
-  margin-bottom: 16px;
+  padding-bottom: 8px;
+  margin-bottom: 24px;
   overflow: visible;
 }
 
 .contact-sub {
   color: var(--text2);
-  margin: 0 auto 40px;
+  margin: 0 auto 36px;
   font-size: 14px;
   line-height: 1.9;
   max-width: 560px;
@@ -1129,9 +1184,37 @@ section { padding: 96px 0 48px; }
   font-size: 11px;
   color: var(--text3);
   max-width: 560px;
-  margin: 0 auto;
+  margin: 8px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
   line-height: 1.7;
 }
+
+/* ── BACK TO TOP ── */
+.back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.back-to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ── FOOTER ── */
 footer {
@@ -1245,7 +1328,8 @@ html.js .reveal.visible {
   }
 
   .nav-links a:not(.btn) { font-size: 13px; padding: 8px 0; }
-  .nav-resume { margin-left: 0; }
+  .nav-resume { margin-left: 0; padding: 6px 12px; }
+  .nav-actions { gap: 4px; }
 
   main { padding: 0 20px; }
 
@@ -1267,6 +1351,8 @@ html.js .reveal.visible {
 
   .flow { padding: 14px; }
   .flow-node { white-space: normal; }
+  .card-media img { max-height: 260px; }
+  .card-media.light { padding: 10px; }
 
   .more-grid { grid-template-columns: 1fr; }
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { filterRepos, sortRepos, relativeTime, languageColor, EXCLUDED_REPOS } from '../github';
+import { filterRepos, sortRepos, relativeTime, languageColor, EXCLUDED_REPOS, PINNED_REPOS } from '../github';
 
 const mk = (o) => ({ fork: false, archived: false, private: false, pushed_at: '2026-01-01T00:00:00Z', ...o });
 
@@ -27,6 +27,18 @@ describe('sortRepos', () => {
     const out = sortRepos(input);
     expect(out.map((r) => r.name)).toEqual(['new', 'mid', 'old']);
     expect(input[0].name).toBe('old');
+  });
+});
+
+describe('sortRepos pinning', () => {
+  it('puts pinned repos first in pinned order, then the rest by push date', () => {
+    const input = [
+      mk({ name: 'zzz-new', pushed_at: '2026-08-01T00:00:00Z' }),
+      mk({ name: PINNED_REPOS[1], pushed_at: '2025-01-01T00:00:00Z' }),
+      mk({ name: 'aaa-old', pushed_at: '2024-01-01T00:00:00Z' }),
+      mk({ name: PINNED_REPOS[0], pushed_at: '2023-01-01T00:00:00Z' }),
+    ];
+    expect(sortRepos(input).map((r) => r.name)).toEqual([PINNED_REPOS[0], PINNED_REPOS[1], 'zzz-new', 'aaa-old']);
   });
 });
 

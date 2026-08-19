@@ -46,6 +46,20 @@ export default function ProjectCard({ project, visible = true }) {
 
       <p className="card-desc">{project.desc}</p>
 
+      {project.image && (
+        <figure className={`card-media${project.image.light ? ' light' : ''}`}>
+          <img
+            src={project.image.src}
+            alt={project.image.alt}
+            width={project.image.width}
+            height={project.image.height}
+            loading="lazy"
+            decoding="async"
+          />
+          {project.image.caption && <figcaption>{project.image.caption}</figcaption>}
+        </figure>
+      )}
+
       <dl className="stats-row">
         {project.stats.map((s) => (
           <div className="stat" key={s.label}>

@@ -34,17 +34,6 @@ export default function Navbar() {
           SP<span className="nav-logo-dot">.</span>dev
         </a>
 
-        <button
-          type="button"
-          className={`nav-hamburger${menuOpen ? ' open' : ''}`}
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="nav-links"
-        >
-          <span /><span /><span />
-        </button>
-
         <ul id="nav-links" className={`nav-links${menuOpen ? ' open' : ''}`}>
           {NAV_ITEMS.map((item) => (
             <li key={item.id}>
@@ -58,19 +47,29 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li className="nav-resume-item">
-            <a
-              className="btn btn-primary btn-sm nav-resume"
-              href={PROFILE.resume.href}
-              download={PROFILE.resume.filename}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={close}
-            >
-              Resume
-            </a>
-          </li>
         </ul>
+
+        <div className="nav-actions">
+          <a
+            className="btn btn-primary btn-sm nav-resume"
+            href={PROFILE.resume.href}
+            download={PROFILE.resume.filename}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume
+          </a>
+          <button
+            type="button"
+            className={`nav-hamburger${menuOpen ? ' open' : ''}`}
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="nav-links"
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </nav>
     </header>
   );

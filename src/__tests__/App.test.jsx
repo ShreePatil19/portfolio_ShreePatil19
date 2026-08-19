@@ -18,6 +18,8 @@ async function renderApp() {
   return utils;
 }
 
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const featuredArticles = () =>
   screen.getAllByRole('article', { hidden: true }).filter((a) => a.dataset.featured === 'true');
 
@@ -89,7 +91,7 @@ describe('App content', () => {
       const card = h.closest('article');
       expect(card).not.toBeNull();
       for (const l of p.links) {
-        const a = within(card).getByRole('link', { name: new RegExp(`^${l.label}`) });
+        const a = within(card).getByRole('link', { name: new RegExp(`^${escapeRegExp(l.label)}`) });
         expect(a).toHaveAttribute('href', l.href);
         expect(a).toHaveAttribute('target', '_blank');
         expect(a.getAttribute('rel')).toMatch(/noopener/);

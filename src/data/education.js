@@ -46,8 +46,8 @@ export const RESEARCH = [
   {
     id: 'federated-expert-fusion',
     title: 'A Federated Expert-Fusion Framework for Cross-Bank Fraud Detection',
-    venue: 'Six-page conference manuscript, first author. University of Technology Sydney, 2026.',
-    summary: 'Mixture-of-Experts gating over per-bank gradient-boosted experts and federated global models, benchmarked across six FL algorithms, five datasets and three non-IID levels with differential privacy and Byzantine filtering. Multi-seed, Wilcoxon-tested, fully reproducible per experiment cell.',
-    href: 'https://github.com/ShreePatil19/Federated-Expert-Fusion-Framework-for-Cross-Bank-Fraud-Detection',
+    venue: 'Six-page conference manuscript, first author with four UTS co-authors, 2026. PDF in the project repository.',
+    summary: 'Mixture-of-Experts gating over per-bank gradient-boosted experts and federated global models, benchmarked under Dirichlet non-IID splits across five seeds (516 reproducible runs in the manuscript), with a cost-aware triage layer that turns rankings into auto-clear, flag or defer decisions. Wilcoxon-tested and reproducible per experiment cell.',
+    href: 'https://github.com/ShreePatil19/Federated-learning-for-cross-bank-fraud-detection/blob/main/paper/manuscript/root.pdf',
   },
 ];

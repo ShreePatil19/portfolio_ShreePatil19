@@ -10,6 +10,7 @@ import Skills from './components/Skills';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BackToTop from './components/BackToTop';
 
 // Section order drives the numbering shown in each header.
 const SECTIONS = [Projects, Experience, OpenSource, Skills, Education, Contact];
@@ -49,6 +50,7 @@ export default function App() {
         ))}
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

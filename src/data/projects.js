@@ -1,5 +1,9 @@
 export const TAGS = ['AI/ML', 'Backend', 'Data', 'Research'];
 
+// Vite base ('./' in production, '/' in tests); plain Node (scripts) gets '/'.
+const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+const shot = (file) => `${BASE}shots/${file}`;
+
 // Accent palette per card (CSS variables defined in index.css).
 const ACCENT = {
   blue: { color: 'var(--accent)', border: 'rgba(88,166,255,0.3)', hex: '#58a6ff' },
@@ -11,74 +15,11 @@ const ACCENT = {
 
 export const FEATURED = [
   {
-    id: 'tradeops-console',
-    title: 'TradeOps Console',
-    period: '2026',
-    type: 'AI Agents · RAG',
-    tags: ['AI/ML', 'Backend'],
-    accent: ACCENT.purple,
-    desc: 'Four production AI agents for a trade operations desk: PDF invoice extraction, inbox triage, compliance pre-check and trade Q&A with retrieval over an in-repo knowledge base and inline citations. Reasoning streams token by token and tool calls render as cards as they happen.',
-    stats: [
-      { value: '4', label: 'Production agents' },
-      { value: '327', label: 'Tests, 28 files' },
-      { value: '4', label: 'CI gates on main' },
-    ],
-    flow: [
-      [{ n: 'Supplier PDF · inbox · question' }, { n: 'Agent router' }, { n: 'Gemini 2.5 Flash', l: 'AI SDK v6, streamed' }, { n: 'Tool cards' }],
-      [{ n: 'Trade Q&A' }, { n: 'RAG over in-repo corpus' }, { n: 'Inline citations' }],
-      [{ n: 'Vercel KV', l: 'per-IP and per-day limits, fail-open' }, { n: 'Axiom logs', l: 'PII redaction, trace IDs' }, { n: 'Response cache', l: 'dual flavour' }],
-    ],
-    highlights: [
-      'Invoice Extractor, Inbox Triager, Compliance Pre-Check and Trade Q&A built on the AI SDK with Gemini 2.5 Flash',
-      'Trade Q&A performs RAG over an in-repo knowledge base and cites its sources inline',
-      'Per-IP and per-day rate limiting on Vercel KV with fail-open semantics',
-      'Structured JSON logging to Axiom with PII redaction and trace ID propagation',
-      'Dual-flavour response cache, strict TypeScript, four-check CI gate on main',
-      '327 tests across 28 files',
-    ],
-    stack: ['Next.js 16', 'TypeScript', 'AI SDK v6', 'Gemini 2.5 Flash', 'Vercel KV', 'Axiom', 'Vitest', 'Vercel'],
-    links: [
-      { label: 'Live', href: 'https://tradeops-console.vercel.app' },
-      { label: 'Code', href: 'https://github.com/ShreePatil19/tradeops-console' },
-    ],
-  },
-  {
-    id: 'devtrack',
-    title: 'DevTrack, Agentic Job Intelligence API',
-    period: '2026',
-    type: 'Backend · Agents',
-    tags: ['Backend', 'AI/ML'],
-    accent: ACCENT.blue,
-    desc: 'A job-application API with a Python LangGraph agent microservice that turns an application record into structured intelligence: gap analysis, talking points and an inspectable per-run execution trace. Runs on a zero-dollar stack (Groq, Neon Postgres, Upstash Redis, Render, Vercel).',
-    stats: [
-      { value: '4', label: 'Node StateGraph' },
-      { value: '2', label: 'LLM providers' },
-      { value: '2', label: 'Deploy targets' },
-    ],
-    flow: [
-      [{ n: 'Client' }, { n: 'Express API', l: 'Joi validation' }, { n: 'Neon Postgres' }],
-      [{ n: 'Express API' }, { n: 'LangGraph agent', l: 'FastAPI microservice' }, { n: 'fetch_profile' }, { n: 'fetch_jd' }, { n: 'gap_analysis' }, { n: 'talking_points' }],
-      [{ n: 'Upstash Redis', l: 'rate limits, fail-open' }, { n: 'Groq / Gemini', l: 'normalised token tracking' }, { n: 'Execution trace', l: 'inspectable per run' }],
-    ],
-    highlights: [
-      'Four-node LangGraph StateGraph: fetch_profile, fetch_jd, gap_analysis, talking_points',
-      'Circuit breaker and multi-provider LLM routing with normalised token tracking',
-      'Per-IP and per-day rate limiting on Upstash Redis with fail-open semantics',
-      'Structured JSON logging with PII redaction and trace ID propagation',
-      'Joi validation on every API boundary, strict TypeScript, four-check CI gate',
-      'Deployed to Vercel and Render',
-    ],
-    stack: ['Node.js', 'Express', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'Groq', 'Gemini', 'Neon Postgres', 'Upstash Redis', 'Render', 'Vercel'],
-    links: [
-      { label: 'Live', href: 'https://dev-track.vercel.app' },
-      { label: 'Code', href: 'https://github.com/ShreePatil19/DevTrack' },
-    ],
-  },
-  {
     id: 'federated-fraud',
     title: 'Cross-Bank Fraud Detection, Federated Learning + Mixture-of-Experts',
     period: 'Mar 2026 to present',
     type: 'Research · ML',
+    image: { src: shot('federated-fraud-fig1.jpg'), alt: 'Figure 1 from the manuscript: per-bank tree specialists, federated MLP backbone aggregation across banks, and a Mixture-of-Experts gate at inference that outputs the fraud score', width: 1025, height: 395, light: true, caption: 'Fig. 1 of the manuscript: the three-phase expert-fusion pipeline' },
     tags: ['Research', 'AI/ML'],
     accent: ACCENT.green,
     desc: 'Four-person UTS research project on privacy-preserving fraud detection across simulated banks. I initiated and architected it, wrote the core federated engine and the triage layer, and am first author on the six-page conference manuscript. Mixture-of-Experts gates over per-bank gradient-boosted experts and FL-trained global models beat the FL family by +0.0115 AUPRC (p = 0.030).',
@@ -101,38 +42,44 @@ export const FEATURED = [
     ],
     stack: ['Python', 'PyTorch', 'Federated Learning', 'Differential Privacy', 'XGBoost', 'LightGBM', 'CatBoost', 'Streamlit'],
     links: [
+      { label: 'Paper (PDF)', href: 'https://github.com/ShreePatil19/Federated-learning-for-cross-bank-fraud-detection/blob/main/paper/manuscript/root.pdf' },
       { label: 'Code', href: 'https://github.com/ShreePatil19/Federated-learning-for-cross-bank-fraud-detection' },
-      { label: 'Paper repo', href: 'https://github.com/ShreePatil19/Federated-Expert-Fusion-Framework-for-Cross-Bank-Fraud-Detection' },
-      { label: 'Demo', href: 'https://github.com/ShreePatil19/cross-bank-fraud-demo' },
+      { label: 'Demo repo (Streamlit)', href: 'https://github.com/ShreePatil19/cross-bank-fraud-demo' },
+      { label: 'Framework repo', href: 'https://github.com/ShreePatil19/Federated-Expert-Fusion-Framework-for-Cross-Bank-Fraud-Detection' },
     ],
   },
   {
-    id: 'hearth',
-    title: 'Hearth, Funding Radar + ML Recommender',
+    id: 'tradeops-console',
+    title: 'TradeOps Console',
     period: '2026',
-    type: 'ML · Full stack',
-    tags: ['AI/ML', 'Data'],
-    accent: ACCENT.orange,
-    private: true,
-    desc: 'Phase 4 of Fishburners’ grants and accelerator discovery platform for women founders. A hybrid recommender ranks opportunities against each founder’s stage, sector, geography and capital need, and an LLM layer explains why each one ranks where it does, surfaces deadline conflicts and drafts founder-facing nudges.',
+    type: 'AI Agents · RAG',
+    image: { src: shot('tradeops-console.jpg'), alt: 'TradeOps Console Trade Q&A screen: a question about FOB versus FCA on the left and a search_corpus tool-call card with its JSON input and retrieved chunks on the right', width: 1160, height: 610, caption: 'Trade Q&A agent: tool calls render as cards while the answer streams' },
+    tags: ['AI/ML', 'Backend'],
+    accent: ACCENT.purple,
+    desc: 'Four working AI agents for a trade operations desk: PDF invoice extraction, inbox triage, compliance pre-check and trade Q&A with retrieval over an in-repo knowledge base and inline citations. Reasoning streams token by token and tool calls render as cards as they happen.',
     stats: [
-      { value: '9', label: 'Funding sources scraped' },
-      { value: 'Hybrid', label: 'Content + collaborative' },
-      { value: 'RLS', label: 'Supabase Postgres + Auth' },
+      { value: '4', label: 'Agents, all live' },
+      { value: '327', label: 'Automated tests' },
+      { value: 'Cited', label: 'RAG answers with sources' },
     ],
     flow: [
-      [{ n: 'Python scrapers', l: 'Amber Grant, Cartier, Coralus, Techstars and more' }, { n: 'De-dup + deadline normalisation' }, { n: 'Supabase', l: 'Postgres, Auth, RLS' }],
-      [{ n: 'Founder profile' }, { n: 'Hybrid recommender', l: 'retrieval + collaborative signals' }, { n: 'LLM reasoning layer', l: 'Next.js API route' }, { n: 'Ranked shortlist + nudges' }],
-      [{ n: 'Sentry' }, { n: 'Slack alerts', l: 'high-fit matches' }, { n: 'Recharts dashboard' }, { n: 'Vercel' }],
+      [{ n: 'Supplier PDF · inbox · question' }, { n: 'Agent router' }, { n: 'Gemini 2.5 Flash', l: 'AI SDK v6, streamed' }, { n: 'Tool cards' }],
+      [{ n: 'Trade Q&A' }, { n: 'RAG over in-repo corpus' }, { n: 'Inline citations' }],
+      [{ n: 'Vercel KV', l: 'per-IP and per-day limits, fail-open' }, { n: 'Axiom logs', l: 'PII redaction, trace IDs' }, { n: 'Response cache', l: 'dual flavour' }],
     ],
     highlights: [
-      'Content-based retrieval over opportunity metadata plus collaborative signals from founder engagement',
-      'LLM layer explains rankings, flags deadline conflicts and drafts nudges inside a Next.js API route',
-      'Python scraper pipeline feeds nine grant and fellowship sources with de-duplication',
-      'Supabase Postgres with Auth and row-level security, Sentry observability, Slack alerts on high-fit matches',
+      'Invoice Extractor, Inbox Triager, Compliance Pre-Check and Trade Q&A built on the AI SDK with Gemini 2.5 Flash',
+      'Trade Q&A performs RAG over an in-repo knowledge base and cites its sources inline',
+      'Per-IP and per-day rate limiting on Vercel KV with fail-open semantics',
+      'Structured JSON logging to Axiom with PII redaction and trace ID propagation',
+      'Dual-flavour response cache, strict TypeScript, four-check CI gate on main',
+      '327 tests across 28 files',
     ],
-    stack: ['Next.js 14', 'TypeScript', 'Supabase', 'Python', 'Recharts', 'Sentry', 'Vercel'],
-    links: [{ label: 'Live', href: 'https://hearth.fishburners.org' }],
+    stack: ['Next.js 16', 'TypeScript', 'AI SDK v6', 'Gemini 2.5 Flash', 'Vercel KV', 'Axiom', 'Vitest', 'Vercel'],
+    links: [
+      { label: 'Live', href: 'https://tradeops-console.vercel.app' },
+      { label: 'Code', href: 'https://github.com/ShreePatil19/tradeops-console' },
+    ],
   },
   {
     id: 'selec-ai',
@@ -164,6 +111,39 @@ export const FEATURED = [
     links: [{ label: 'Companion repo', href: 'https://github.com/ShreePatil19/SelecLLM' }],
   },
   {
+    id: 'devtrack',
+    title: 'DevTrack, Agentic Job Intelligence API',
+    period: '2026',
+    type: 'Backend · Agents',
+    tags: ['Backend', 'AI/ML'],
+    accent: ACCENT.blue,
+    desc: 'A job-application API with a Python LangGraph agent microservice that turns an application record into structured intelligence: gap analysis, talking points and an inspectable per-run execution trace. The agent service runs live on Render; the whole stack costs nothing (Groq, Neon Postgres, Upstash Redis).',
+    image: { src: shot('devtrack-agents.jpg'), alt: 'DevTrack Agents Swagger UI listing POST /agents/analyze, GET /agents/runs/{run_id} and GET /health', width: 1280, height: 720, caption: 'The agent microservice, live on Render with OpenAPI docs' },
+    stats: [
+      { value: '4', label: 'Node StateGraph' },
+      { value: 'Live', label: 'Agent service on Render' },
+      { value: '$0', label: 'Free-tier stack' },
+    ],
+    flow: [
+      [{ n: 'Client' }, { n: 'Express API', l: 'Joi validation' }, { n: 'Neon Postgres' }],
+      [{ n: 'Express API' }, { n: 'LangGraph agent', l: 'FastAPI microservice' }, { n: 'fetch_profile' }, { n: 'fetch_jd' }, { n: 'gap_analysis' }, { n: 'talking_points' }],
+      [{ n: 'Upstash Redis', l: 'rate limits, fail-open' }, { n: 'Groq / Gemini', l: 'normalised token tracking' }, { n: 'Execution trace', l: 'inspectable per run' }],
+    ],
+    highlights: [
+      'Four-node LangGraph StateGraph: fetch_profile, fetch_jd, gap_analysis, talking_points',
+      'Circuit breaker and multi-provider LLM routing with normalised token tracking',
+      'Per-IP and per-day rate limiting on Upstash Redis with fail-open semantics',
+      'Structured JSON logging with PII redaction and trace ID propagation',
+      'Joi validation on every API boundary, strict TypeScript, four-check CI gate',
+      'Agent microservice deployed to Render with OpenAPI docs and a health endpoint',
+    ],
+    stack: ['Node.js', 'Express', 'TypeScript', 'Python', 'FastAPI', 'LangGraph', 'Groq', 'Gemini', 'Neon Postgres', 'Upstash Redis', 'Render'],
+    links: [
+      { label: 'Live API docs', href: 'https://devtrack-agents.onrender.com/docs' },
+      { label: 'Code', href: 'https://github.com/ShreePatil19/DevTrack' },
+    ],
+  },
+  {
     id: 'selec-vision',
     title: 'SELEC Vision Inspection, YOLO Defect Detection on the Edge',
     period: 'Aug 2024 to Nov 2025',
@@ -191,6 +171,35 @@ export const FEATURED = [
     ],
     stack: ['Python', 'PyTorch', 'YOLOv5', 'OpenCV', 'ONNX', 'CUDA', 'Raspberry Pi', 'AWS SageMaker', 'S3', 'Concourse CI', 'Airflow'],
     links: [],
+  },
+  {
+    id: 'hearth',
+    title: 'Hearth, Funding Radar + ML Recommender',
+    period: '2026',
+    type: 'ML · Full stack',
+    tags: ['AI/ML', 'Data'],
+    accent: ACCENT.orange,
+    private: true,
+    image: { src: shot('hearth.jpg'), alt: 'Hearth landing page: Funding, curated for women founders, with 135 active opportunities and a request-access button', width: 1280, height: 720, caption: 'Hearth, invite-only for the Fishburners community: 135 active opportunities, refreshed daily' },
+    desc: 'Phase 4 of Fishburners’ grants and accelerator discovery platform for women founders. A hybrid recommender ranks opportunities against each founder’s stage, sector, geography and capital need, and an LLM layer explains why each one ranks where it does, surfaces deadline conflicts and drafts founder-facing nudges.',
+    stats: [
+      { value: '9', label: 'Funding sources scraped' },
+      { value: 'Hybrid', label: 'Content + collaborative' },
+      { value: 'RLS', label: 'Supabase Postgres + Auth' },
+    ],
+    flow: [
+      [{ n: 'Python scrapers', l: 'Amber Grant, Cartier, Coralus, Techstars and more' }, { n: 'De-dup + deadline normalisation' }, { n: 'Supabase', l: 'Postgres, Auth, RLS' }],
+      [{ n: 'Founder profile' }, { n: 'Hybrid recommender', l: 'retrieval + collaborative signals' }, { n: 'LLM reasoning layer', l: 'Next.js API route' }, { n: 'Ranked shortlist + nudges' }],
+      [{ n: 'Sentry' }, { n: 'Slack alerts', l: 'high-fit matches' }, { n: 'Recharts dashboard' }, { n: 'Vercel' }],
+    ],
+    highlights: [
+      'Content-based retrieval over opportunity metadata plus collaborative signals from founder engagement',
+      'LLM layer explains rankings, flags deadline conflicts and drafts nudges inside a Next.js API route',
+      'Python scraper pipeline feeds nine grant and fellowship sources with de-duplication',
+      'Supabase Postgres with Auth and row-level security, Sentry observability, Slack alerts on high-fit matches',
+    ],
+    stack: ['Next.js 14', 'TypeScript', 'Supabase', 'Python', 'Recharts', 'Sentry', 'Vercel'],
+    links: [{ label: 'Live (invite-only)', href: 'https://hearth.fishburners.org' }],
   },
 ];
 

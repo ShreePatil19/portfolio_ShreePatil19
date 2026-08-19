@@ -9,9 +9,9 @@ export default function FlowDiagram({ rows }) {
         <div className="flow-row" key={ri}>
           {row.map((token, ti) => (
             <span className="flow-step" key={ti}>
-              {ti > 0 && <span className="flow-arrow" aria-hidden="true">→</span>}
               <span className="flow-node">{token.n}</span>
               {token.l && <span className="flow-label">{token.l}</span>}
+              {ti < row.length - 1 && <span className="flow-arrow" aria-hidden="true">→</span>}
             </span>
           ))}
         </div>

@@ -12,8 +12,24 @@ export const SNAPSHOT_DATE = '2026-08-20';
 export const filterRepos = (repos) =>
   repos.filter((r) => !r.fork && !r.archived && !r.private && !EXCLUDED_REPOS.includes(r.name));
 
+// Featured-project repos come first (in this order), then everything else by last push.
+export const PINNED_REPOS = [
+  'Federated-learning-for-cross-bank-fraud-detection',
+  'tradeops-console',
+  'DevTrack',
+  'SelecLLM',
+  'cross-bank-fraud-demo',
+  'Federated-Expert-Fusion-Framework-for-Cross-Bank-Fraud-Detection',
+  'anthea',
+];
+
+const pinRank = (r) => {
+  const i = PINNED_REPOS.indexOf(r.name);
+  return i === -1 ? PINNED_REPOS.length : i;
+};
+
 export const sortRepos = (repos) =>
-  [...repos].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  [...repos].sort((a, b) => pinRank(a) - pinRank(b) || new Date(b.pushed_at) - new Date(a.pushed_at));
 
 const plural = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'} ago`;
 
