@@ -30,7 +30,7 @@ export default function Navbar() {
   return (
     <header>
       <nav aria-label="Primary">
-        <a className="nav-logo" href="#hero" aria-label="Back to top">
+        <a className="nav-logo" href="#hero" aria-label="SP.dev, back to top">
           SP<span className="nav-logo-dot">.</span>dev
         </a>
 
