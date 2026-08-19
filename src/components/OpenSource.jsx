@@ -16,15 +16,11 @@ const STATUS = {
 function RepoCard({ repo }) {
   return (
     <li className="repo-card">
-      <a
-        href={repo.html_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="repo-link"
-        aria-label={`${repo.name}. ${repo.description || 'No description yet'}. ${repo.language ? `${repo.language}, ` : ''}updated ${relativeTime(repo.pushed_at)}`}
-      >
+      <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="repo-link">
         <span className="repo-name">{repo.name}</span>
+        <span className="sr-only">. </span>
         <span className="repo-desc">{repo.description || 'No description yet.'}</span>
+        <span className="sr-only"> </span>
         <span className="repo-meta">
           {repo.language && (
             <span className="repo-lang">
@@ -32,7 +28,7 @@ function RepoCard({ repo }) {
               {repo.language}
             </span>
           )}
-          {repo.stargazers_count > 0 && <span className="repo-stars">★ {repo.stargazers_count}</span>}
+          {repo.stargazers_count > 0 && <span className="repo-stars">★ {repo.stargazers_count}<span className="sr-only"> stars,</span></span>}
           <span className="repo-updated">Updated {relativeTime(repo.pushed_at)}</span>
         </span>
       </a>

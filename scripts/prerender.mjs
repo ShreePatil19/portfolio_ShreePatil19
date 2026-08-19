@@ -11,6 +11,9 @@ const ssrOutDir = 'dist-ssr';
 await build({
   configFile: 'vite.config.js',
   logLevel: 'warn',
+  base: './',
+  // Keep asset URLs relative in the server bundle too, so hydration sees identical attributes.
+  define: { 'import.meta.env.BASE_URL': JSON.stringify('./') },
   build: {
     ssr: 'src/entry-server.jsx',
     outDir: ssrOutDir,
@@ -21,6 +24,9 @@ await build({
 
 const { render } = await import(pathToFileURL(`${ssrOutDir}/entry-server.js`).href);
 const markup = render();
+if (/(src|href)="\/(shots|resume)\//.test(markup)) {
+  throw new Error('prerendered markup contains root-absolute asset paths; BASE_URL must be ./');
+}
 
 const indexPath = 'dist/index.html';
 let html = readFileSync(indexPath, 'utf8');
