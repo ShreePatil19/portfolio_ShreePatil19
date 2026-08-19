@@ -1,7 +1,7 @@
 import { useReveal } from '../hooks/useReveal';
 import FlowDiagram from './FlowDiagram';
 
-function CardLinks({ links, isPrivate }) {
+function CardLinks({ links, isPrivate, privateLabel }) {
   return (
     <div className="card-links">
       {links.map((l) => (
@@ -16,7 +16,7 @@ function CardLinks({ links, isPrivate }) {
           <span className="card-link-arrow" aria-hidden="true">↗</span>
         </a>
       ))}
-      {isPrivate && <span className="card-link muted">Private source</span>}
+      {isPrivate && <span className="card-link muted">{privateLabel || 'Private source'}</span>}
     </div>
   );
 }
@@ -69,7 +69,7 @@ export default function ProjectCard({ project, visible = true }) {
         ))}
       </ul>
 
-      <CardLinks links={project.links} isPrivate={project.private} />
+      <CardLinks links={project.links} isPrivate={project.private} privateLabel={project.privateLabel} />
     </article>
   );
 }

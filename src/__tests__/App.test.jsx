@@ -94,7 +94,7 @@ describe('App content', () => {
         expect(a).toHaveAttribute('target', '_blank');
         expect(a.getAttribute('rel')).toMatch(/noopener/);
       }
-      if (p.private) expect(within(card).getByText(/private source/i)).toBeInTheDocument();
+      if (p.private) expect(within(card).getByText(p.privateLabel || /private source/i)).toBeInTheDocument();
       for (const s of p.stats) expect(within(card).getByText(s.label)).toBeInTheDocument();
     }
   });
