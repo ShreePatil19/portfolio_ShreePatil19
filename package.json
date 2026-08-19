@@ -1,19 +1,28 @@
 {
-  "name": "portfolio-react",
+  "name": "portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "check-links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
-    "typescript": "~5.9.3",
-    "vite": "^8.0.0"
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.5",
+    "@vitest/coverage-v8": "^3.2.7",
+    "jsdom": "^29.1.1",
+    "vite": "^8.0.0",
+    "vitest": "^3.2.7"
   },
   "dependencies": {
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
-  }
+  },
+  "description": "Personal portfolio of Shreeshailya Patil, AI / ML engineer and software developer in Sydney"
 }
