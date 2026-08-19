@@ -1,7 +1,8 @@
 export const GITHUB_USER = 'ShreePatil19';
 
-// Repos that add nothing to the grid: the profile readme repo and the 2023 static site.
-export const EXCLUDED_REPOS = ['ShreePatil19', 'ShreePatil19.github.io'];
+// Repos that do not belong in the grid: the profile readme repo, the 2023 static site,
+// and a third-party hiring take-home.
+export const EXCLUDED_REPOS = ['ShreePatil19', 'ShreePatil19.github.io', 'clickedon-challenge'];
 
 export const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
 export const CACHE_KEY = 'gh-repos-v1';

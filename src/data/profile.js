@@ -1,3 +1,8 @@
+// Vite's base ('./' in production, '/' in tests); plain Node (scripts) gets '/'.
+const BASE = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/';
+
+const RESUME_FILENAME = 'Shreeshailya_Patil_AI_ML_Engineer_CV.pdf';
+
 export const PROFILE = {
   name: 'Shreeshailya Patil',
   fullName: 'Shreeshailya Vishwasrao Patil',
@@ -13,9 +18,10 @@ export const PROFILE = {
     linkedin: 'https://linkedin.com/in/shreeshailya-patil-353985211',
   },
   resume: {
-    href: '/resume/Shreeshailya_Patil_AI_ML_Engineer_CV.pdf',
+    href: `${BASE}resume/${RESUME_FILENAME}`,
+    path: `/resume/${RESUME_FILENAME}`,
     label: 'Resume (PDF)',
-    filename: 'Shreeshailya_Patil_AI_ML_Engineer_CV.pdf',
+    filename: RESUME_FILENAME,
   },
   tags: [
     { label: 'ML Engineer', tone: 'ml' },
