@@ -1,0 +1,28 @@
+{
+  "site": "https://shreepatil19.github.io/portfolio_ShreePatil19/ (v1, commit 9b63d07)",
+  "date": "2026-08-20",
+  "protocol": "identical to baseline: rubric.md, four fresh independent reviewers (different model family from the builder, no builder context), desktop/mobile screenshots, rendered text, page facts JSON, the CV, Lighthouse numbers",
+  "lighthouse": {
+    "mobile": {"performance": 98, "accessibility": 100, "best-practices": 100, "seo": 100, "lcp": "1.8 s", "cls": 0},
+    "desktop": {"performance": 98, "accessibility": 100, "best-practices": 100, "seo": 100, "lcp": "0.8 s", "cls": 0}
+  },
+  "reviews": [
+    {"perspective": "technical recruiter", "scores": {"1": 17, "2": 16, "3": 7, "4": 12, "5": 8, "6": 8, "7": 11}, "total": 79},
+    {"perspective": "ML hiring manager", "scores": {"1": 18, "2": 17, "3": 7, "4": 13, "5": 9, "6": 8, "7": 13}, "total": 85},
+    {"perspective": "design lead", "scores": {"1": 18, "2": 16, "3": 8, "4": 12, "5": 9, "6": 9, "7": 11}, "total": 83},
+    {"perspective": "SEO and accessibility auditor", "scores": {"1": 18, "2": 17, "3": 6, "4": 12, "5": 8, "6": 8, "7": 9}, "total": 78}
+  ],
+  "mean": 81.25,
+  "consensus_issues_then_fixed_in_v2": [
+    "canonical/og/sitemap pointed at the not-yet-live custom domain (now the live github.io URL until DNS lands; finalize script swaps it)",
+    "DevTrack 'Live' went to a third-party create-react-app site (dev-track.vercel.app is not the candidate's); now links to the real LangGraph agent service on Render (Swagger 'DevTrack Agents'); CV sources corrected; resume PDF rebuilt",
+    "research first-author manuscript not linked as a PDF (now 'Paper (PDF)' link + research note; Fig. 1 shown on the card)",
+    "no project imagery (now: manuscript figure, TradeOps Q&A tool-call UI, DevTrack OpenAPI docs, Hearth landing)",
+    "research and industrial work ordered behind side projects (now research first, then TradeOps, Selec AI, DevTrack, SELEC Vision, Hearth)",
+    "'Demo' and Hearth 'Live' labels over-promised (now 'Demo repo (Streamlit)', 'Live (invite-only)')",
+    "vanity stat tiles (now 'Agents, all live', 'Automated tests', 'RAG answers with sources'; DevTrack 'Live agent service on Render', 'Free-tier stack')",
+    "resume two taps away on mobile (now a Resume button in the mobile header) and no back-to-top (added)",
+    "skills grid dead space and hero right-side void (grid align-start; two-column hero body on wide screens), contact spacing, surname stroke legibility",
+    "open-source grid sorted only by push date (featured repos now pinned first)"
+  ]
+}

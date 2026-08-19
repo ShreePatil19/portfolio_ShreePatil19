@@ -1,0 +1,44 @@
+{
+  "site": "https://shreepatil19.github.io/portfolio_ShreePatil19/ (v2, commit f3160be; final verified build is 9f45722)",
+  "date": "2026-08-20",
+  "protocol": "identical to baseline: rubric.md, four fresh independent reviewers (different model family from the builder, no builder context), desktop/mobile screenshots, rendered text, page facts JSON, the CV, Lighthouse numbers",
+  "lighthouse": {
+    "mobile": {"performance": 96, "accessibility": 100, "best-practices": 100, "seo": 100, "lcp": "2.5 s", "cls": 0},
+    "desktop": {"performance": 100, "accessibility": 100, "best-practices": 100, "seo": 100, "lcp": "0.6 s", "cls": 0}
+  },
+  "reviews": [
+    {"perspective": "technical recruiter", "scores": {"1": 19, "2": 18, "3": 8, "4": 12, "5": 9, "6": 9, "7": 13}, "total": 88,
+     "top_issues": [
+       "Selec AI and SELEC Vision carry the biggest numbers but have no inspectable artifact (companion repo only / proprietary); four of eleven projects have no repo or demo",
+       "Resume PDF's portfolio link pointed at the Netlify mirror while canonical pointed at github.io (fixed after this round: CV now points at the live host; finalize moves everything to the custom domain)",
+       "Outlined surname letterforms collided at tight tracking (fixed after this round: looser tracking, thinner stroke)",
+       "Dead vertical space after More projects (orphan card) and hard-cropped screenshots (fixed after this round: first compact card spans the row, screenshots uncropped and zoomable)",
+       "Long page (12.7k px desktop) with Experience below six project cards"
+     ]},
+    {"perspective": "ML hiring manager", "scores": {"1": 17, "2": 17, "3": 8, "4": 12, "5": 8, "6": 9, "7": 12}, "total": 83,
+     "top_issues": [
+       "Depth is asserted, not shown: no case study, results table, ablation or failure analysis on the site itself",
+       "SELEC Vision and Selec AI headline numbers have no verifiable artifact",
+       "Resume PDF (2-page budget) carries three projects and a different Fishburners wording than the site",
+       "Client-rendered body (fixed after this round: build-time prerender with hydration, full content in the HTML)",
+       "Skills row ragged heights, orphan More-projects card, screenshots small on mobile (all addressed after this round)"
+     ]},
+    {"perspective": "design lead", "scores": {"1": 17, "2": 15, "3": 8, "4": 11, "5": 8, "6": 8, "7": 13}, "total": 80,
+     "top_issues": [
+       "Stat tiles padded with non-metrics ('Cited', 'Live', 'Hybrid', 'RLS', '$0') (fixed after this round: measured values only, variable tile count)",
+       "Flow chains run together and arrows point right on mobile (fixed after this round: indexed, ruled rows; arrows point down on mobile)",
+       "Skills grid ragged / over-long chips (fixed after this round: six balanced groups)",
+       "Project filter was decorative, all six cards are AI/ML (fixed after this round: removed)",
+       "Page length and flat hierarchy; light-mode captures punch holes in the dark page; red accent on a success metric (accent retired)"
+     ]},
+    {"perspective": "SEO and accessibility auditor", "scores": {"1": 17, "2": 17, "3": 8, "4": 13, "5": 8, "6": 9, "7": 12}, "total": 84,
+     "top_issues": [
+       "Entire body client-rendered; raw HTML had no content for non-JS crawlers (fixed after this round: prerendered static HTML, verified in the live response)",
+       "Three of six flagship projects have nothing inspectable (Selec AI companion repo, SELEC Vision proprietary, Hearth invite-only)",
+       "Link accessible names: five bare 'Code' links, repo cards concatenated name+description (fixed after this round: project-scoped names, visually hidden separators)",
+       "TCS virtual-experience card has the same weight as real roles and carries a CV metric",
+       "Identity split across github.io / Netlify / pending is-a.dev (finalize script resolves; CV already points at the live host)"
+     ]}
+  ],
+  "mean": 83.75
+}

@@ -1,0 +1,25 @@
+{
+  "site": "https://chipper-pavlova-3d9478.netlify.app/",
+  "date": "2026-08-20",
+  "protocol": "rubric.md, four independent reviewers (different model family from the builder, no builder context), each given desktop/mobile screenshots, rendered text, page facts JSON, the CV, and Lighthouse numbers",
+  "lighthouse": {
+    "mobile": {"performance": 87, "accessibility": 100, "best-practices": 100, "seo": 91, "lcp": "3.2 s", "cls": 0, "tbt": "0 ms"},
+    "desktop": {"performance": 92, "accessibility": 100, "best-practices": 100, "seo": 91, "lcp": "1.8 s", "cls": 0, "tbt": "0 ms"}
+  },
+  "reviews": [
+    {"perspective": "technical recruiter", "scores": {"1": 8, "2": 11, "3": 2, "4": 8, "5": 5, "6": 7, "7": 8}, "total": 49},
+    {"perspective": "ML hiring manager", "scores": {"1": 7, "2": 12, "3": 2, "4": 8, "5": 6, "6": 7, "7": 9}, "total": 51},
+    {"perspective": "SEO and accessibility auditor", "scores": {"1": 6, "2": 12, "3": 2, "4": 8, "5": 4, "6": 6, "7": 7}, "total": 41},
+    {"perspective": "design lead", "scores": {"1": 7, "2": 11, "3": 2, "4": 7, "5": 4, "6": 6, "7": 9}, "total": 46}
+  ],
+  "mean": 46.75,
+  "consensus_issues": [
+    "No proof: zero project links to repos or live demos, no downloadable resume, 9 links total",
+    "Contradicts CV: MCS vs Master of AI, DevTrack dated 2024 as CRUD API vs 2026 agentic API, Selec AI 'Present' vs ended Nov 2025, wrong/implausible email, medical-imaging FL project not on CV",
+    "Missing: Fishburners internship, education section, certifications, fraud-detection research, TradeOps, Hearth, career-ops",
+    "Mobile broken: document 484px wide at 390px viewport, H1 clipped mid-word, ASCII diagrams cut off, drawer nav causes overflow",
+    "Contact section renders blank (scroll-reveal without fallback); large dead regions in captures",
+    "No Open Graph / Twitter tags, no skip link, no header landmark, project/role titles not headings, H1 text runs together, title tag omits name, robots.txt missing, render-blocking webfont (mobile LCP 3.2 s)",
+    "Weakest project leads; stats row inconsistent across cards; Skills grid leaves an empty cell; low-contrast stack pills"
+  ]
+}
