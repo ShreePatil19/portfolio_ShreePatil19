@@ -1,19 +1,13 @@
 import { useReveal } from '../hooks/useReveal';
-
-const STACK_ITEMS = [
-  'Python','Node.js','Java','JavaScript','SQL','C++','PostgreSQL','Redis',
-  'MongoDB','Docker','Kubernetes','AWS','LangChain','PyTorch','TensorFlow',
-  'FAISS','Flask','Express.js','React','Prometheus','Grafana','PySpark','vLLM',
-];
+import { STACK_ITEMS } from '../data/skills';
 
 export default function StackBar() {
   const ref = useReveal();
-
   return (
-    <div className="stack-bar reveal" ref={ref}>
+    <ul className="stack-bar reveal" ref={ref} aria-label="Core stack">
       {STACK_ITEMS.map((item) => (
-        <span className="stack-item" key={item}>{item}</span>
+        <li className="stack-item" key={item}>{item}</li>
       ))}
-    </div>
+    </ul>
   );
 }

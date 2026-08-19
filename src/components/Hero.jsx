@@ -1,35 +1,46 @@
+import { PROFILE } from '../data/profile';
+
 export default function Hero() {
   return (
-    <section id="hero">
-      <div className="hero-eyebrow">
-        ML Engineer · Software Developer · Open to Opportunities
-      </div>
+    <section id="hero" aria-label="Introduction">
+      <p className="hero-eyebrow">{PROFILE.eyebrow}</p>
 
       <h1 className="hero-name">
-        Shreeshailya<br />
-        <span className="line2">Patil</span>
+        <span className="line1">{PROFILE.firstName}</span>{' '}
+        <span className="line2">{PROFILE.lastName}</span>
       </h1>
 
-      <div className="hero-tags">
-        <span className="tag ml">ML Engineer</span>
-        <span className="tag data">AI Engineer</span>
-        <span className="tag sd">SDE</span>
-      </div>
+      <ul className="hero-tags" aria-label="Roles">
+        {PROFILE.tags.map((t) => (
+          <li key={t.label} className={`tag ${t.tone}`}>{t.label}</li>
+        ))}
+      </ul>
 
       <p className="hero-bio">
-        I build systems at the intersection of <span>software engineering</span>,{' '}
-        <span>machine learning</span>, and <span>data</span>. Production REST APIs,
-        LLM assistants, federated learning pipelines, serverless ETL — currently
-        pursuing <span>MCS @ University of Technology Sydney</span>. Passionate
-        about systems that perform reliably at scale — from model inference to
-        database indexing to CI/CD pipelines.
+        {PROFILE.bio.map((frag, i) => (frag.strong ? <span key={i}>{frag.text}</span> : frag.text))}
       </p>
+
+      <ul className="now-strip" aria-label="Now">
+        {PROFILE.now.map((line) => (
+          <li key={line}>
+            <span className="now-dot" aria-hidden="true" />
+            {line}
+          </li>
+        ))}
+      </ul>
 
       <div className="hero-cta">
         <a href="#projects" className="btn btn-primary">View Projects</a>
-        <a href="mailto:shreeshailya.patil.student@uts.edu.au" className="btn btn-secondary">
-          Get in Touch
+        <a
+          href={PROFILE.resume.href}
+          className="btn btn-secondary"
+          download={PROFILE.resume.filename}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {PROFILE.resume.label}
         </a>
+        <a href={`mailto:${PROFILE.email}`} className="btn btn-ghost">{PROFILE.email}</a>
       </div>
     </section>
   );

@@ -1,49 +1,21 @@
 import { useReveal } from '../hooks/useReveal';
+import SectionHeader from './SectionHeader';
+import { SKILL_GROUPS } from '../data/skills';
 
-const SKILL_GROUPS = [
-  {
-    title: 'Languages',
-    chips: ['Python','Java','JavaScript','C++','SQL','Shell/Bash','TypeScript'],
-  },
-  {
-    title: 'ML / AI',
-    chips: ['PyTorch','TensorFlow','LangChain','LangGraph','RAG','FAISS','vLLM','YOLO','Scikit-learn','NLP','Computer Vision'],
-  },
-  {
-    title: 'Backend & APIs',
-    chips: ['Node.js','Express.js','Flask','FastAPI','Django','REST API','GraphQL','Microservices'],
-  },
-  {
-    title: 'Data & Databases',
-    chips: ['PostgreSQL','MySQL','MongoDB','Redis','PySpark','ETL Pipelines','Power BI'],
-  },
-  {
-    title: 'DevOps & Cloud',
-    chips: ['Docker','Kubernetes','AWS','GCP','CI/CD','Concourse CI','Prometheus','Grafana','Nginx','Git'],
-  },
-];
-
-export default function Skills() {
-  const headerRef = useReveal();
+export default function Skills({ num }) {
   const gridRef = useReveal();
-
   return (
-    <section id="skills">
-      <div className="section-header reveal" ref={headerRef}>
-        <span className="section-num">03</span>
-        <h2 className="section-title">Skills</h2>
-        <div className="section-line" />
-      </div>
-
+    <section id="skills" aria-labelledby="skills-title">
+      <SectionHeader id="skills" num={num} title="Skills" />
       <div className="skills-grid reveal" ref={gridRef}>
         {SKILL_GROUPS.map((group) => (
           <div className="skill-group" key={group.title}>
-            <div className="skill-group-title">{group.title}</div>
-            <div className="skill-chips">
+            <h3 className="skill-group-title">{group.title}</h3>
+            <ul className="skill-chips">
               {group.chips.map((chip) => (
-                <span className="skill-chip" key={chip}>{chip}</span>
+                <li className="skill-chip" key={chip}>{chip}</li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>

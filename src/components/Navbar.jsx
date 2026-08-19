@@ -1,10 +1,13 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { PROFILE } from '../data/profile';
 
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
+  { id: 'open-source', label: 'Open Source' },
   { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -13,35 +16,62 @@ export default function Navbar() {
   const active = useActiveSection(sectionIds);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const handleClick = () => setMenuOpen(false);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const close = () => setMenuOpen(false);
 
   return (
-    <nav>
-      <div className="nav-logo">
-        SP<span style={{ color: 'var(--accent2)' }}>.</span>dev
-      </div>
+    <header>
+      <nav aria-label="Primary">
+        <a className="nav-logo" href="#hero" aria-label="Back to top">
+          SP<span className="nav-logo-dot">.</span>dev
+        </a>
 
-      <button
-        className={`nav-hamburger${menuOpen ? ' open' : ''}`}
-        onClick={() => setMenuOpen((o) => !o)}
-        aria-label="Toggle menu"
-      >
-        <span /><span /><span />
-      </button>
+        <button
+          type="button"
+          className={`nav-hamburger${menuOpen ? ' open' : ''}`}
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+        >
+          <span /><span /><span />
+        </button>
 
-      <ul className={`nav-links${menuOpen ? ' open' : ''}`}>
-        {NAV_ITEMS.map((item) => (
-          <li key={item.id}>
+        <ul id="nav-links" className={`nav-links${menuOpen ? ' open' : ''}`}>
+          {NAV_ITEMS.map((item) => (
+            <li key={item.id}>
+              <a
+                href={`#${item.id}`}
+                className={active === item.id ? 'active' : ''}
+                aria-current={active === item.id ? 'true' : undefined}
+                onClick={close}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+          <li className="nav-resume-item">
             <a
-              href={`#${item.id}`}
-              className={active === item.id ? 'active' : ''}
-              onClick={handleClick}
+              className="btn btn-primary btn-sm nav-resume"
+              href={PROFILE.resume.href}
+              download={PROFILE.resume.filename}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
             >
-              {item.label}
+              Resume
             </a>
           </li>
-        ))}
-      </ul>
-    </nav>
+        </ul>
+      </nav>
+    </header>
   );
 }
