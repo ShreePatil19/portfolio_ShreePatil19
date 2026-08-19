@@ -1,0 +1,43 @@
+export const GITHUB_USER = 'ShreePatil19';
+
+// Repos that add nothing to the grid: the profile readme repo and the 2023 static site.
+export const EXCLUDED_REPOS = ['ShreePatil19', 'ShreePatil19.github.io'];
+
+export const REPOS_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
+export const CACHE_KEY = 'gh-repos-v1';
+export const CACHE_TTL_MS = 60 * 60 * 1000;
+export const SNAPSHOT_DATE = '2026-08-20';
+
+export const filterRepos = (repos) =>
+  repos.filter((r) => !r.fork && !r.archived && !r.private && !EXCLUDED_REPOS.includes(r.name));
+
+export const sortRepos = (repos) =>
+  [...repos].sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+
+const plural = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'} ago`;
+
+export function relativeTime(iso, now = new Date()) {
+  const days = Math.floor((now - new Date(iso)) / 86400000);
+  if (days <= 0) return 'today';
+  if (days < 30) return plural(days, 'day');
+  const months = Math.floor(days / 30);
+  if (months < 12) return plural(months, 'month');
+  return plural(Math.floor(days / 365), 'year');
+}
+
+const COLORS = {
+  Python: '#3572A5',
+  TypeScript: '#3178c6',
+  JavaScript: '#f1e05a',
+  'Jupyter Notebook': '#DA5B0B',
+  'C++': '#f34b7d',
+  C: '#555555',
+  HTML: '#e34c26',
+  CSS: '#663399',
+  Solidity: '#AA6746',
+  Go: '#00ADD8',
+  Shell: '#89e051',
+  Java: '#b07219',
+};
+
+export const languageColor = (lang) => COLORS[lang] || 'var(--text3)';
