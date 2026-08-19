@@ -1,0 +1,55 @@
+export const EXPERIENCE = [
+  {
+    id: 'fishburners',
+    company: 'Fishburners',
+    role: 'AI Intern',
+    location: 'Sydney, Australia',
+    period: 'Mar 2026 to Jun 2026',
+    bullets: [
+      'Built an agentic content pipeline that turns raw partner decks, videos and PDFs into structured learning modules for The Ascent Project, Australia’s national capital-education program for women founders: five specialist sub-agents (chapter architect, research extractor, content writer, QA reviewer, packager) chained through a nine-step workflow with automated pre-QA.',
+      'Shipped Stages 1 to 5 plus quiz content for all 39 chapters (six phases, 30+ specialist partners) of the Year Two scale-up from 200 to 500 to 1,000 learners, each chapter benchmarked against 2023 to 2026 research and mapped to an internal depth framework.',
+      'Built Hearth Phase 4, an ML opportunity recommender on the existing Next.js / Supabase funding platform: hybrid retrieval plus collaborative filtering ranks grants, accelerators and VC programs against each founder’s profile, with an LLM reasoning layer explaining the ranked shortlist.',
+      'Maintained the single source of truth across Notion and local project status files (offline files, platform builds, partner intake, blockers) so the pipeline could scale beyond one intern.',
+    ],
+  },
+  {
+    id: 'selec',
+    company: 'SELEC Controls Pvt. Ltd.',
+    role: 'ML Design Engineer',
+    location: 'Navi Mumbai, India',
+    period: 'Aug 2024 to Nov 2025',
+    bullets: [
+      'Designed and deployed a high-throughput REST API (Flask + PostgreSQL) serving real-time vector-search queries via FAISS, containerised with Docker and orchestrated on Kubernetes for zero-downtime production deployments.',
+      'Implemented Redis caching on high-frequency query paths, cutting API response latency by about 40 percent under concurrent load.',
+      'Built automated data ingestion and processing pipelines on AWS S3 and SageMaker with systematic validation at every stage.',
+      'Architected an air-gapped ML inference system using quantized LLMs (GGUF via vLLM) under strict latency SLAs; applied OOP design patterns across the LangChain / LangGraph agent architecture so every component is modular, testable and extensible.',
+      'Integrated Prometheus and Grafana for system-wide observability; defined SLI / SLO thresholds and alerting logic for always-on production systems.',
+      'Engineered a real-time YOLO-based computer-vision system deployed on edge devices, optimising the inference pipeline for speed and accuracy under constrained compute.',
+    ],
+  },
+  {
+    id: 'capgemini',
+    company: 'Capgemini',
+    role: 'Software Development Intern',
+    location: 'Airoli, India',
+    period: 'Jan 2023 to Mar 2023',
+    bullets: [
+      'Built a production-ready full-stack web application (Angular.js frontend, Node.js / Express backend) with 5+ RESTful endpoints, structured request validation, middleware error handling and regression tests before each release.',
+      'Designed and optimised a normalised MySQL schema with parameterised queries and connection pooling to handle concurrent requests efficiently and prevent SQL injection.',
+      'Integrated PingID multi-factor authentication, lifting login security compliance by 50 percent; authored test plans for auth flows, token-expiry edge cases and session-management failures.',
+      'Profiled and tuned the Apache server configuration, reducing outages by 40 percent and page-load times by 20 percent through optimised caching headers and connection settings.',
+    ],
+  },
+  {
+    id: 'tcs',
+    company: 'Tata Consultancy Services',
+    role: 'Analyst (Virtual Experience)',
+    location: 'Remote',
+    period: 'May 2023',
+    bullets: [
+      'Conducted multi-dimensional analytics and revenue KPI analysis using root-cause techniques and statistical methods, turning structured data into actionable business insights.',
+      'Designed and automated Power BI dashboards with geospatial views for multi-region revenue benchmarking, cutting stakeholder data-retrieval time by 35 percent.',
+      'Delivered analytical reports to senior stakeholders in clear, non-technical language, informing data-driven initiatives across regions.',
+    ],
+  },
+];
