@@ -47,6 +47,6 @@ The Vite `base` is `./`, so the same build works at the project path and at the 
 
 ## Domain
 
-`shreepatil.is-a.dev` is registered through [is-a.dev](https://github.com/is-a-dev/register) with a CNAME to
-`shreepatil19.github.io`. After the registry PR is merged, run `bash scripts/finalize-domain.sh` to attach the
-domain to Pages, enforce HTTPS, and redirect the legacy Netlify URL.
+`shreepatil.is-a.dev` is registered through [is-a.dev](https://github.com/is-a-dev/register) (PR merged
+2026-08-20) and points at `shreepatil19.github.io`. It is attached to GitHub Pages as the custom domain with
+HTTPS enforced; the legacy Netlify URL and the old `shreepatil19.github.io` user page both redirect here.

@@ -1,3 +1,10 @@
+# Legacy host. The portfolio now lives at https://shreepatil.is-a.dev
+[[redirects]]
+  from = "https://chipper-pavlova-3d9478.netlify.app/*"
+  to = "https://shreepatil.is-a.dev/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

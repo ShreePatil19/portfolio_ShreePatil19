@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shreepatil19.github.io/portfolio_ShreePatil19/sitemap.xml
+Sitemap: https://shreepatil.is-a.dev/sitemap.xml
